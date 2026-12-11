@@ -5,5 +5,5 @@
  * Example:
  * { id: 'chapter-01', title: 'Chapter 1. Title', src: 'https://...' }
  */
-export const AUDIOBOOK_TRACKS = [];
+export const AUDIOBOOK_TRACKS = Object.freeze([]);
 
