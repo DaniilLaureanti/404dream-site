@@ -34,7 +34,7 @@ export function prepareAudiobookTracks(tracks, resolveSource) {
 
       return [{
         id: String(track.id || `track-${index + 1}`),
-        title: String(track.title || `Глава ${index + 1}`),
+        title: String(track.title || `Chapter ${index + 1}`),
         src
       }];
     } catch (error) {
@@ -69,7 +69,7 @@ export class AudiobookPlayer {
     const missing = REQUIRED_ELEMENTS.filter(name => !this.elements[name]);
 
     if (missing.length > 0) {
-      throw new Error(`AudiobookPlayer: отсутствуют элементы: ${missing.join(', ')}`);
+      throw new Error(`AudiobookPlayer: missing elements: ${missing.join(', ')}`);
     }
   }
 
@@ -148,7 +148,7 @@ export class AudiobookPlayer {
 
       button.type = 'button';
       button.className = 'audio-track';
-      button.setAttribute('aria-label', `Воспроизвести: ${track.title}`);
+      button.setAttribute('aria-label', `Play: ${track.title}`);
       button.addEventListener('click', () => this.loadTrack(index, { autoplay: true }));
 
       number.className = 'audio-track-number';
@@ -227,14 +227,14 @@ export class AudiobookPlayer {
     if (this.currentTrackIndex < 0) return;
 
     const track = this.tracks[this.currentTrackIndex];
-    this.elements.title.textContent = `${track.title} — файл недоступен`;
+    this.elements.title.textContent = `${track.title} — file unavailable`;
     this.updatePlayButton();
   }
 
   updatePlayButton() {
     const isPlaying = !this.elements.audio.paused && !this.elements.audio.ended;
     this.elements.play.textContent = isPlaying ? '⏸' : '▶';
-    this.elements.play.setAttribute('aria-label', isPlaying ? 'Пауза' : 'Воспроизвести');
+    this.elements.play.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
   }
 
   updateTimeline() {
@@ -268,3 +268,4 @@ export class AudiobookPlayer {
     });
   }
 }
+

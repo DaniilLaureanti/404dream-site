@@ -1,9 +1,9 @@
 /**
- * Добавляйте главы в нужном порядке. Для каждой главы достаточно названия
- * и публичной ссылки на MP3/M4A/OGG или обычной ссылки Google Drive.
+ * Add chapters in playback order. Each chapter needs a title and a public
+ * MP3/M4A/OGG URL or a standard Google Drive sharing link.
  *
- * Пример:
- * { id: 'chapter-01', title: 'Глава 1. Название', src: 'https://...' }
+ * Example:
+ * { id: 'chapter-01', title: 'Chapter 1. Title', src: 'https://...' }
  */
-export const AUDIOBOOK_TRACKS = Object.freeze([
-]);
+export const AUDIOBOOK_TRACKS = [];
+

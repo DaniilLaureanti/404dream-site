@@ -1,23 +1,23 @@
 const studies = {
   missing: {
     number: '01 / 04',
-    title: 'MISSING / Отсутствующий фрагмент',
-    caption: 'Форма продолжается. Данные — нет. Один точный квадрат меняет восприятие всего объекта.'
+    title: 'MISSING / A missing fragment',
+    caption: 'The form continues. The data does not. One precise square changes how the entire object is perceived.'
   },
   misplaced: {
     number: '02 / 04',
-    title: 'MISPLACED / Смещённая деталь',
-    caption: 'Карман на месте — только это место неправильное. Одна деталь выходит из общей системы.'
+    title: 'MISPLACED / A displaced detail',
+    caption: 'The pocket is in place, but the place is wrong. One detail breaks away from the overall system.'
   },
   corrupted: {
     number: '03 / 04',
-    title: 'CORRUPTED / Нарушенная геометрия',
-    caption: 'Объект узнаваем. Но один участок словно сдвинулся при загрузке и продолжил жить по другим правилам.'
+    title: 'CORRUPTED / Broken geometry',
+    caption: 'The object is recognisable. But one section seems to have shifted while loading and now follows its own rules.'
   },
   unavailable: {
     number: '04 / 04',
-    title: 'UNAVAILABLE / Недоступная функция',
-    caption: 'Карман виден, его конструкция настоящая. Но вход намеренно зашит: ожидание функции встречает отказ.'
+    title: 'UNAVAILABLE / A function denied',
+    caption: 'The pocket is visible and its construction is real. But the opening is deliberately sewn shut: an expected function meets a refusal.'
   }
 };
 
@@ -41,3 +41,4 @@ if (study && controls.length) {
     });
   });
 }
+

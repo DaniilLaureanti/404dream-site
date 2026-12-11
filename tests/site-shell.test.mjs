@@ -58,7 +58,7 @@ test('site shell activates configured links and keeps placeholders inert', () =>
   download.setAttribute('download', 'book.pdf');
   const placeholderLabel = new FakeElement();
   const placeholder = new FakeElement({ key: 'placeholder', label: placeholderLabel });
-  placeholder.dataset.disabledLabel = 'Скоро';
+  placeholder.dataset.disabledLabel = 'Coming soon';
   const year = new FakeElement();
 
   const documentRef = {
@@ -96,6 +96,7 @@ test('site shell activates configured links and keeps placeholders inert', () =>
   assert.equal(placeholder.getAttribute('href'), null);
   assert.equal(placeholder.getAttribute('aria-disabled'), 'true');
   assert.equal(placeholder.classList.contains('is-disabled'), true);
-  assert.equal(placeholderLabel.textContent, 'Скоро');
+  assert.equal(placeholderLabel.textContent, 'Coming soon');
   assert.equal(year.textContent, '2030');
 });
+

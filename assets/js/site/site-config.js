@@ -1,8 +1,9 @@
 /**
- * Единый реестр ссылок сайта.
+ * Shared site link registry.
  *
- * Чтобы включить раздел или социальную сеть, замените `null` на URL.
- * Разметку и логику страниц при этом менять не нужно.
+ * To enable a section or social profile, replace `null` with its URL.
+ * Page markup and behaviour do not need to change.
+ * The current PDF is the original Russian edition; keep its published URL.
  */
 export const SITE_LINKS = Object.freeze({
   home: '/',
@@ -34,3 +35,4 @@ export const SITE_LINKS = Object.freeze({
   guidesAudio: null,
   challenge: null
 });
+

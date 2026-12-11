@@ -1,7 +1,7 @@
-import { AudiobookPlayer } from './audiobook-player.js';
+import { AudiobookPlayer } from './audiobook-player.js?v=20261211-en';
 import { AUDIOBOOK_TRACKS } from './audiobook-tracks.js';
 import { AudioSourceResolver, googleDriveSourceAdapter } from './audio-source-resolver.js';
-import { PdfReader } from './pdf-reader.js';
+import { PdfReader } from './pdf-reader.js?v=20261211-en';
 import { loadPdfDocument } from './pdfjs-adapter.js';
 import { SITE_LINKS } from '../site/site-config.js';
 import { initializeSiteShell } from '../site/site-shell.js';
@@ -53,3 +53,4 @@ const audiobookPlayer = new AudiobookPlayer({
 });
 
 audiobookPlayer.mount();
+

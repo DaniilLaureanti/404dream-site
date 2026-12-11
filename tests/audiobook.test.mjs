@@ -22,15 +22,16 @@ test('audio source resolver supports direct and Google Drive links', () => {
 
 test('playlist preparation filters empty sources and supplies defaults', () => {
   const tracks = prepareAudiobookTracks([
-    { id: 'intro', title: 'Введение', src: '/intro.mp3' },
+    { id: 'intro', title: 'Introduction', src: '/intro.mp3' },
     { src: '' },
     { src: '/chapter-02.mp3' }
   ], source => source);
 
   assert.deepEqual(tracks, [
-    { id: 'intro', title: 'Введение', src: '/intro.mp3' },
-    { id: 'track-3', title: 'Глава 3', src: '/chapter-02.mp3' }
+    { id: 'intro', title: 'Introduction', src: '/intro.mp3' },
+    { id: 'track-3', title: 'Chapter 3', src: '/chapter-02.mp3' }
   ]);
   assert.equal(formatAudioTime(65), '1:05');
   assert.equal(formatAudioTime(3661), '1:01:01');
 });
+

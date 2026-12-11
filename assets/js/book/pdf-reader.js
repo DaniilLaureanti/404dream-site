@@ -52,7 +52,7 @@ export class PdfReader {
   validateElements() {
     const missing = REQUIRED_ELEMENTS.filter(name => !this.elements[name]);
     if (missing.length > 0) {
-      throw new Error(`PdfReader: отсутствуют элементы: ${missing.join(', ')}`);
+      throw new Error(`PdfReader: missing elements: ${missing.join(', ')}`);
     }
   }
 
@@ -103,14 +103,14 @@ export class PdfReader {
     root.dataset.state = 'loading';
     root.setAttribute('aria-busy', 'true');
     status.hidden = false;
-    status.textContent = 'Загружаем книгу…';
+    status.textContent = 'Loading the book…';
 
     try {
       this.pdfDocument = await this.loadDocument(this.source, {
         onProgress: ({ loaded, total }) => {
           if (!total) return;
           const percentage = Math.min(99, Math.round((loaded / total) * 100));
-          status.textContent = `Загружаем книгу… ${percentage}%`;
+          status.textContent = `Loading the book… ${percentage}%`;
         }
       });
 
@@ -137,7 +137,7 @@ export class PdfReader {
     root.dataset.state = 'rendering';
     root.setAttribute('aria-busy', 'true');
     status.hidden = false;
-    status.textContent = `Открываем страницу ${requestedPage}…`;
+    status.textContent = `Opening page ${requestedPage}…`;
     this.updateControls();
 
     try {
@@ -153,7 +153,7 @@ export class PdfReader {
       this.currentPage = requestedPage;
       this.lastStageWidth = stageWidth;
       canvas.hidden = false;
-      canvas.setAttribute('aria-label', `Страница ${requestedPage} из ${this.pageCount} книги «Бог в нейронах»`);
+      canvas.setAttribute('aria-label', `Page ${requestedPage} of ${this.pageCount} of God in Neurons, Russian edition`);
       pageInput.value = String(requestedPage);
       status.hidden = true;
       root.dataset.state = 'ready';
@@ -242,7 +242,7 @@ export class PdfReader {
     root.dataset.state = 'error';
     root.setAttribute('aria-busy', 'false');
     status.hidden = false;
-    status.textContent = 'Не удалось открыть книгу внутри страницы. Используйте кнопку «Скачать PDF».';
+    status.textContent = 'The book could not be opened on this page. Use the “Download PDF” button.';
     this.updateControls();
   }
 
@@ -254,3 +254,4 @@ export class PdfReader {
     pageInput.disabled = unavailable;
   }
 }
+
