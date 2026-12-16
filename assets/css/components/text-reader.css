@@ -1,0 +1,66 @@
+:root {
+  --paper:#f8f6f1; --ink:#222122; --hint:#625e59; --edge:#dcd8d0;
+  --reading-size:20px; color-scheme:light;
+  background:var(--paper); overflow:visible; scroll-padding-top:78px;
+  scroll-behavior:auto;
+}
+:root[data-theme="dark"] {
+  --paper:#111114; --ink:#e7e5df; --hint:#bcb9b4; --edge:#39393c; color-scheme:dark;
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme]) { --paper:#111114; --ink:#e7e5df; --hint:#bcb9b4; --edge:#39393c; color-scheme:dark; }
+}
+body { background:var(--paper); color:var(--ink); overflow:visible; }
+.toolbar { position:sticky; top:0; z-index:2; background:var(--paper); padding-top:env(safe-area-inset-top); }
+.controls,.controls div,.finish { display:flex; align-items:center; }
+.controls { width:min(820px,100%); margin:auto; padding:6px 12px; gap:16px; }
+.controls a,.controls button { min-height:44px; display:inline-flex; align-items:center; justify-content:center; background:none; border:none; color:inherit; font-weight:550; font-size:14px; cursor:pointer; text-decoration:none; }
+.controls button { font-size:16px; min-width:44px; border-radius:8px; }
+.controls button:disabled { opacity:.35; cursor:default; }
+.controls .exit { margin-right:auto; }
+.controls a:hover { text-decoration:underline; }
+.controls button:active { background:var(--edge); }
+.track { height:2px; background:var(--edge); }
+#progress { height:100%; transform:scaleX(0); transform-origin:left; background:#b35d66; }
+main { width:min(680px,100% - 40px); margin:auto; padding:clamp(36px,6vw,72px) 0 80px; }
+.label,.number,.sample-label { color:var(--hint); font:600 12px/1.5 var(--font-mono); letter-spacing:.075em; text-transform:uppercase; }
+.mast { margin-bottom:2em; padding-bottom:1.75em; border-bottom:1px solid var(--edge); }
+h1,h2,h3 { letter-spacing:-.04em; font-family:var(--font-sans); line-height:1.14; text-wrap:balance; }
+h1 { margin:.48em 0 0; font-size:clamp(32px,8vw,58px); letter-spacing:-.055em; }
+article { font:var(--reading-size)/1.62 Georgia, "Times New Roman", serif; overflow-wrap:anywhere; }
+article > section + section { padding-top:2em; border-top:1px solid var(--edge); margin-top:3em; }
+h2 { font-size:1.43em; margin:.42em 0 1em; }
+h3 { font-size:1.14em; margin:2em 0 .76em; line-height:1.3; }
+h2 + h3 { margin-top:0; }
+p { margin:0 0 .88em; }
+.dialogue { margin-bottom:.28em; }
+.dialogue + .text:not(.dialogue) { margin-top:.85em; }
+.ref { font:600 .72em/0 var(--font-sans); vertical-align:super; padding:0 .25em; }
+.notes { font: .78em/1.55 var(--font-sans); border-top:1px solid var(--edge); color:var(--hint); margin:2em 0 0; }
+.notes h3 { margin-top:1.1em; }
+.notes a { text-underline-offset:.18em; }
+.back { padding:.28em; }
+.interlude { margin:3em auto; padding:2em 0; display:grid; grid-template-columns:1fr 1fr; gap:1em; border-block:1px solid var(--edge); }
+.interlude p { margin:0; font:800 clamp(16px,4vw,32px)/1.09 var(--font-sans); letter-spacing:-.04em; }
+.interlude p:last-child { color:var(--hint); }
+.sample-label { margin-top:3em; text-align:center; }
+.finish { justify-content:center; gap:22px; margin:22px 0 54px; font-size:14px; }
+.finish .action-button { color:var(--paper); background:var(--ink); border-color:var(--ink); }
+#contents { border-top:1px solid var(--edge); padding-top:24px; }
+#contents ol { list-style:none; margin:0; padding:0; }
+#contents li a { display:block; padding:12px 0; text-decoration:none; border-bottom:1px solid var(--edge); line-height:1.4; }
+#contents ol ol { padding-left:1em; color:var(--hint); }
+#contents > ol > li > a { font-weight:700; font-size:1.12em; }
+#contents a:hover { text-decoration:underline; }
+dialog { background:var(--paper); color:var(--ink); width:min(94vw,560px); max-height:84dvh; padding:0 20px 20px; border:none; border-radius:16px; }
+dialog::backdrop { background:#0009; }
+dialog .close { position:sticky; float:right; top:0; min-height:46px; cursor:pointer; border:0; background:var(--paper); color:var(--ink); font-size:28px; width:46px; }
+dialog #contents { border:0; padding-top:10px; }
+html:has(dialog[open]) { overflow:hidden; }
+@media(max-width:425px) {
+  .controls { gap:8px; padding-inline:10px 4px; }
+  .controls a { font-size:13px; }
+  .controls button { min-width:40px; }
+  main { width:calc(100% - 36px); }
+  .label { font-size:11px; }
+}
