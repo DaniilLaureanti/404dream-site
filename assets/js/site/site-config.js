@@ -12,6 +12,7 @@ export const SITE_LINKS = Object.freeze({
   contact: '/contact.html',
   book: '/book.html',
   brain: '/brain.html',
+  born: '/born.html',
   relationships: '/relationships.html',
 
   synairgy: 'https://synairgy.ai',

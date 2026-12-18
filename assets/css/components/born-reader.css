@@ -1,0 +1,27 @@
+#progress {background:#bc8748}
+.mast-note {color:var(--hint);line-height:1.55;margin:1.3em 0 .6em}
+.bookmark {font-size:15px;display:inline-flex;align-items:center;margin-right:1em;min-height:44px;text-underline-offset:4px}
+.portrait {width:min(30%,160px);height:auto;float:left;margin:6px 6% 1em 0;border-radius:10px}
+.imprint,.downloads {clear:both;font:15px/1.6 var(--font-sans);color:var(--hint)}
+summary {cursor:pointer}
+.imprint summary {padding:10px 0}
+#contents p {color:var(--hint);font-size:14px}
+#contents h2 {margin-bottom:10px}
+.notes {font-size:.9em;padding-top:1.6em}
+.notes p {padding-bottom:1em}
+.notes .back {display:inline-block}
+.how,.journal {border-top:1px solid var(--edge);margin-top:2em;padding-top:1.6em}
+.how h3,.journal h3 {margin-top:.55em}
+.how ol,.journal ol {padding-left:1.5em}
+.how li,.journal li {padding-left:.4em}
+.how li::marker,.journal li::marker {font:600 .78em var(--font-mono);color:var(--hint)}
+.journal ol {list-style-type:circle}
+.story:target h2,.novel:target h2 {text-decoration:underline;text-decoration-color:#bc8748;text-decoration-thickness:2px;text-underline-offset:.14em}
+.finish {margin:2em 0 1.5em;flex-wrap:wrap;font-family:var(--font-sans)}
+.finish details {text-align:center;max-width:28em}
+.finish p {margin:1em auto 0;font-size:16px}
+.finish .action-button:hover {background:var(--ink);color:var(--paper)}
+.finish .action-button::-webkit-details-marker {display:none}
+.downloads {text-align:center}
+.downloads a {display:inline-block;padding:10px 0}
+#release {padding-bottom:4em}
