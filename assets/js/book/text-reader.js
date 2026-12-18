@@ -5,7 +5,8 @@ const paragraphs = Array.from(article.querySelectorAll('p.text'));
 const bar = document.querySelector('.toolbar');
 function save(key, value) {
   try {
-    localStorage.setItem('404dream.relationships.v1.' + key, value);
+    const book = root.dataset.book || 'relationships';
+    localStorage.setItem('404dream.' + book + '.v1.' + key, value);
   } catch { /* Optional on private browsers. */ }
 }
 

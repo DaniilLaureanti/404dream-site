@@ -1,0 +1,44 @@
+#progress {background:#378b81;}
+.controls [hidden], [hidden] {display:none!important;}
+.controls #options {flex-shrink:0;}
+.mast-note, .bookmark, .return-link, .downloads, .legal, .journal, .template, .finish, figcaption {font: .85em/1.5 var(--font-sans);}
+.mast-note {margin:1em 0 0;color:var(--hint);}
+.bookmark,.return-link {display:inline-block;padding:12px 0;}
+article a,.bookmark {text-underline-offset:.2em;}
+article .work {border-top:1px solid var(--hint);margin-top:2.4em;padding-top:1.75em;}
+article .work + .work {margin-top:1.5em;}
+article .work h2 {font-size:1.27em;}
+article figure,article .illum {margin:1.5em auto;text-align:center;}
+article img {display:block;max-width:100%;height:auto;margin:auto;}
+article figure img {width:100%;}
+article .portrait img {width:min(100%,310px);}
+article .portrait {margin-bottom:3em;}
+article .illum img {width:min(64%,250px);border-radius:8px;}
+figcaption {text-align:left;color:var(--hint);margin-top:.7em;}
+.prompts {padding-left:1em;border-left:3px solid #378b81;margin:1.4em 0;}
+.prompts .text {font-style:italic;}
+.journal {margin:1em 0;border:1px solid var(--edge);border-radius:12px;}
+.journal summary {font-weight:600;cursor:pointer;padding:14px;}
+.journal label,.journal [role=status] {display:block;font-size:.88em;color:var(--hint);margin:0 14px 12px;}
+.journal textarea {display:block;resize:vertical;min-height:110px;width:calc(100% - 28px);margin:0 auto 10px;padding:12px;background:var(--paper);color:var(--ink);border:1px solid var(--hint);border-radius:8px;font:inherit;font-size:max(16px,1em);}
+.journal div {display:flex;flex-wrap:wrap;gap:8px;margin:12px 14px;}
+.journal button {font:inherit;min-height:44px;background:var(--ink);color:var(--paper);border:1px solid var(--ink);cursor:pointer;padding:7px 12px;border-radius:8px;}
+.journal .remove {color:var(--ink);background:var(--paper);border-color:var(--edge);}
+.finish {flex-wrap:wrap;font-size:16px;}
+.release-note summary {cursor:pointer;list-style:none;}
+.release-note summary::-webkit-details-marker {display:none;}
+.release-note p {margin:18px 0;}
+#release .action-button:hover {color:var(--paper);background:var(--ink);}
+.downloads {text-align:center;}
+.legal {font-size:.77em;margin-top:3em;color:var(--hint);}
+.legal .small {margin-bottom:.75em;}
+#contents {font-size:17px;}
+#contents h2 {font-size:1.35em;}
+dialog {max-height:85vh;max-height:85dvh;overflow-y:auto;overscroll-behavior:contain;color:var(--ink);}
+@media(max-width:370px) {
+  .controls {gap:4px;padding-inline:8px;}
+  .controls a {font-size:12px;}
+  .controls button {padding:2px;min-width:37px;}
+  .finish {gap:16px;}
+}
+
