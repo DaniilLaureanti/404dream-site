@@ -1,7 +1,15 @@
 const CATALOG = {
   price_1UoSK9Hxccbq8f4m6eoYiyeq: {
     title: 'Я тебя придумал. А жить с кем?',
+    paymentLink: 'plink_1UoSKsHxccbq8f4mP4kmbweF',
+    filename: '404dream-relationships',
     files: { pdf: 'relationships-full.pdf', epub: 'relationships-full.epub' },
+  },
+  price_1UoUKOHxccbq8f4mW9qOQfYr: {
+    title: 'Мозг. Инструкция по взлому',
+    paymentLink: 'plink_1UoUKcHxccbq8f4mVJZPuyNB',
+    filename: '404dream-brain',
+    files: { pdf: 'brain-full.pdf', epub: 'brain-full.epub' },
   },
 };
 const HEADERS = { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'" };
@@ -16,9 +24,9 @@ async function paidOrder(id, env) {
   if (!/^cs_(live|test)_[a-zA-Z0-9]+$/.test(id)) return null;
   const session = await stripe(`checkout/sessions/${encodeURIComponent(id)}?expand[]=line_items`, env);
   if (session.mode !== 'payment' || session.payment_status !== 'paid' || session.livemode !== (env.LIVEMODE === 'true')) return null;
-  if (session.payment_link !== env.PAYMENT_LINK_ID || session.line_items?.has_more || session.line_items?.data?.length !== 1) return null;
+  if (session.line_items?.has_more || session.line_items?.data?.length !== 1) return null;
   const item = session.line_items.data[0];
-  if (!CATALOG[item.price?.id] || item.quantity !== 1) return null;
+  if (!Object.hasOwn(CATALOG, item.price?.id) || item.quantity !== 1 || session.payment_link !== CATALOG[item.price.id].paymentLink) return null;
   return { book: CATALOG[item.price.id], email: session.customer_details?.email };
 }
 async function verifySignature(body, header, secret) {
@@ -65,6 +73,6 @@ export default { async fetch(req, env) {
     if (!Object.hasOwn(order.book.files, format)) return new Response('Not found',{status:404});
     const object = await env.BOOKS.get(order.book.files[format]);
     if (!object) return new Response('File unavailable',{status:503});
-    return new Response(object.body, { headers: { ...HEADERS, 'Content-Type': format === 'pdf' ? 'application/pdf' : 'application/epub+zip', 'Content-Disposition':`attachment; filename="404dream-relationships.${format}"` } });
+    return new Response(object.body, { headers: { ...HEADERS, 'Content-Type': format === 'pdf' ? 'application/pdf' : 'application/epub+zip', 'Content-Disposition':`attachment; filename="${order.book.filename}.${format}"` } });
   } catch { return new Response('Temporary error', {status:503,headers:HEADERS}); }
 } };
