@@ -1,0 +1,13 @@
+name = "404dream-book-delivery"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+
+[[r2_buckets]]
+binding = "BOOKS"
+bucket_name = "404dream-books-private"
+
+[vars]
+LIVEMODE = "true"
+PAYMENT_LINK_ID = "plink_1UoSKsHxccbq8f4mP4kmbweF"
+EMAIL_FROM = "404DREAM <books@notify.synairgy.ai>"
+PUBLIC_ORIGIN = "https://404dream-book-delivery.daniil-laureanti-crosspost.workers.dev"
