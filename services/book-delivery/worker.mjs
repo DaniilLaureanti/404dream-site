@@ -1,4 +1,10 @@
 const CATALOG = {
+  price_1UoURQHxccbq8f4mqD93wzD7: {
+    title: 'Рождён. А дальше что?',
+    paymentLink: 'plink_1UoUSKHxccbq8f4mnDIjhB6Z',
+    filename: '404dream-born',
+    files: { pdf: 'born-full.pdf', epub: 'born-full.epub' },
+  },
   price_1UoSK9Hxccbq8f4m6eoYiyeq: {
     title: 'Я тебя придумал. А жить с кем?',
     paymentLink: 'plink_1UoSKsHxccbq8f4mP4kmbweF',
