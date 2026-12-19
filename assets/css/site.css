@@ -151,6 +151,11 @@ input:focus-visible {
   }
 }
 
+@media (max-width: 370px) {
+  .site-header { flex-wrap: wrap; }
+  .site-nav { gap: 10px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

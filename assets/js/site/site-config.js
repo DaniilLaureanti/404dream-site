@@ -8,6 +8,7 @@
 export const SITE_LINKS = Object.freeze({
   home: '/',
   literature: '/literature.html',
+  about: '/about.html',
   concept: '/concept.html',
   contact: '/contact.html',
   book: '/book.html',
