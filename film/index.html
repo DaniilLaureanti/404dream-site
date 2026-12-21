@@ -44,8 +44,8 @@ iframe{width:min(100vw,calc((100dvh - 100px)*16/9));aspect-ratio:16/9;border:0}d
 <h1>404 <span>DREAM</span></h1>
 <div class="credit" data-ru="Фильм Даниила Лауреанти">A film by Daniil Laureanti</div>
 <p class="pitch" data-ru="Девяносто минут. Четырнадцать вспышек. Сколько из того, что вы увидите, было на экране?">Ninety minutes. Fourteen flashes. How much of what you see was ever on screen?</p>
-<div class="actions"><a class="watch" id="watch" href="https://youtu.be/VQv6JCcjtac" data-ru="Смотреть фильм">Watch film</a><span class="small">01:30:00</span><a class="small why" href="#about" data-ru="Зачем смотреть ↓">Why watch ↓</a></div></div></section>
-<div class="line"><span>SYNAIRGY MEDIALAB &nbsp; / &nbsp; 2026</span><span data-ru="Без диалогов · Стерео">No dialogue · Stereo</span><a href="https://youtu.be/VQv6JCcjtac">YouTube ↗</a></div>
+<div class="actions"><a class="watch" id="watch" href="https://youtu.be/kHl88nV6HIU" data-ru="Смотреть фильм">Watch film</a><span class="small">01:30:00</span><a class="small why" href="#about" data-ru="Зачем смотреть ↓">Why watch ↓</a></div></div></section>
+<div class="line"><span>SYNAIRGY MEDIALAB &nbsp; / &nbsp; 2026</span><span data-ru="Без диалогов · Стерео">No dialogue · Stereo</span><a href="https://youtu.be/kHl88nV6HIU">YouTube ↗</a></div>
 <article id="about"><h2 data-ru="Сколько длится один кадр, если вы ждёте его одиннадцать минут?">How long does a single frame last when you’ve waited eleven minutes for it?</h2>
 <div><p data-ru="Первые минуты «404 DREAM» легко принять за техническую ошибку. Экран чёрный. В наушниках ровно шипит лента. Рука тянется к полосе прокрутки, чтобы проверить, есть ли там вообще кино. В этот момент Даниил Лауреанти уже добился самого трудного. Вы почувствовали вес одной секунды.">It’s easy to mistake the opening of 404 DREAM for a technical fault. The screen is black. Tape hisses steadily in your headphones. You reach for the progress bar to check whether there’s a film in there at all. By then Daniil Laureanti has pulled off the hardest part. You’ve felt the weight of a second.</p>
 <p data-ru="Первая вспышка занимает одну двадцать четвёртую секунды. Моргнёте — пропустите. И всё же она меняет несколько следующих минут. До неё вы решали, стоит ли продолжать. Теперь боитесь отвести глаза. Чёрный экран остался прежним. Изменилось то, как вы на него смотрите.">The first flash lasts one twenty-fourth of a second. Blink and you’ll miss it. Yet it changes the next several minutes. A moment ago you were deciding whether to stay. Now you’re afraid to look away. The screen is as black as ever. The way you look at it has changed.</p>
@@ -59,7 +59,7 @@ iframe{width:min(100vw,calc((100dvh - 100px)*16/9));aspect-ratio:16/9;border:0}d
 <section><em class="small">03 / <span data-ru="После">After</span></em><h3 data-ru="Сравните воспоминания">Compare memories</h3><p data-ru="Смотрите вдвоём? Прежде чем обсуждать фильм, опишите по отдельности место, которое представили в темноте. У вас там было окно?">Watching together? Before you talk, each write down what the place you pictured in the dark looked like. Did yours have a window?</p><a class="small" href="#watch" data-ru="К просмотру ↑">Back to the film ↑</a></section>
 </div>
 </main><footer><a href="/">← 404DREAM</a><a href="/about.html">© Daniil Laureanti</a><a href="/contact.html" data-ru="Контакты ↗">Contact ↗</a></footer>
-<dialog aria-label="404 DREAM"><div class="line"><a href="https://youtu.be/VQv6JCcjtac" data-ru="Открыть на YouTube ↗">Open on YouTube ↗</a><button data-ru="Закрыть ×">Close ×</button></div></dialog>
+<dialog aria-label="404 DREAM"><div class="line"><a href="https://youtu.be/kHl88nV6HIU" data-ru="Открыть на YouTube ↗">Open on YouTube ↗</a><button data-ru="Закрыть ×">Close ×</button></div></dialog>
 <script>
 const $=s=>document.querySelector(s), dialog=$('dialog');
 function lang(l){
@@ -73,7 +73,7 @@ $('#watch').onclick=e=>{
  if(!dialog.showModal||e.ctrlKey||e.metaKey)return;
  e.preventDefault();const f=document.createElement('iframe');
  f.title='404 DREAM — Daniil Laureanti';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
- f.referrerPolicy='strict-origin-when-cross-origin';f.src='https://www.youtube-nocookie.com/embed/VQv6JCcjtac?autoplay=1&playsinline=1&rel=0';
+ f.referrerPolicy='strict-origin-when-cross-origin';f.src='https://www.youtube-nocookie.com/embed/kHl88nV6HIU?autoplay=1&playsinline=1&rel=0';
  dialog.append(f);dialog.showModal()
 };
 $('dialog button').onclick=()=>dialog.close();dialog.onclose=()=>dialog.querySelector('iframe')?.remove();
