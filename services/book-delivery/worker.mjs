@@ -1,4 +1,11 @@
 const CATALOG = {
+  price_1UquEJHxccbq8f4ms3ZK3F9y: {
+    title: 'How to Hack Your Brain',
+    paymentLink: 'plink_1UquEbHxccbq8f4meaDjzn1T',
+    filename: '404dream-brain-en',
+    language: 'en',
+    files: { pdf: 'brain-en-full.pdf', epub: 'brain-en-full.epub' },
+  },
   price_1UqtxPHxccbq8f4moLKBMmAV: {
     title: 'I Made You Up. Now Who Do I Live With?',
     paymentLink: 'plink_1UqtxxHxccbq8f4m1EH3sSGo',
