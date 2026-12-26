@@ -28,14 +28,16 @@ for (const button of buttons) button.addEventListener('click', () => select(butt
 
 function refreshReadingLinks() {
   try {
-    const saved = localStorage.getItem('404dream.relationships.v1.place');
+    const isEnglish = document.documentElement.lang === 'en';
+    const saved = isEnglish ? null : localStorage.getItem('404dream.relationships.v1.place');
     const active = /^para-\d+$/.test(saved || '');
     for (const link of document.querySelectorAll('[data-read]')) {
       link.hash = active ? saved : '';
       link.querySelector('[lang="ru"]').textContent = active ? 'Продолжить чтение' : 'Читать бесплатно';
-      link.querySelector('[lang="en"]').textContent = active ? 'Resume reading' : 'Read in Russian';
+      link.querySelector('[lang="en"]').textContent = active ? 'Resume reading' : 'Read in English';
     }
   } catch { /* Reading also works when storage is disabled. */ }
 }
 refreshReadingLinks();
 window.addEventListener('pageshow', refreshReadingLinks);
+

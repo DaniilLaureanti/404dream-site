@@ -1,4 +1,11 @@
 const CATALOG = {
+  price_1UqtxPHxccbq8f4moLKBMmAV: {
+    title: 'I Made You Up. Now Who Do I Live With?',
+    paymentLink: 'plink_1UqtxxHxccbq8f4m1EH3sSGo',
+    filename: '404dream-relationships-en',
+    language: 'en',
+    files: { pdf: 'relationships-en-full.pdf', epub: 'relationships-en-full.epub' },
+  },
   price_1UoURQHxccbq8f4mqD93wzD7: {
     title: 'Рождён. А дальше что?',
     paymentLink: 'plink_1UoUSKHxccbq8f4mnDIjhB6Z',
@@ -19,7 +26,7 @@ const CATALOG = {
   },
 };
 const HEADERS = { 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'" };
-const html = (s, status = 200) => new Response(`<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404DREAM — книга</title><style>body{font:18px/1.6 system-ui;max-width:38rem;margin:10vh auto;padding:0 1.3rem;background:#111;color:#eee}a{display:inline-block;color:white;background:#583343;padding:.7rem 1rem;margin:.5rem;border-radius:.5rem}</style><main>${s}</main></html>`, { status, headers: { ...HEADERS, 'Content-Type': 'text/html; charset=utf-8' } });
+const html = (s, status = 200, lang = 'ru') => new Response(`<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404DREAM — книга</title><style>body{font:18px/1.6 system-ui;max-width:38rem;margin:10vh auto;padding:0 1.3rem;background:#111;color:#eee}a{display:inline-block;color:white;background:#583343;padding:.7rem 1rem;margin:.5rem;border-radius:.5rem}</style><main>${s}</main></html>`, { status, headers: { ...HEADERS, 'Content-Type': 'text/html; charset=utf-8' } });
 const safe = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function stripe(path, env) {
   const res = await fetch('https://api.stripe.com/v1/' + path, { headers: { Authorization: `Bearer ${env.STRIPE_KEY}` } });
@@ -59,7 +66,7 @@ async function handleWebhook(req, env) {
   if (!order) return new Response('not paid');
   if (!order.email) return new Response('Customer email missing', { status: 503 });
   const link = `${env.PUBLIC_ORIGIN}/read?session_id=${encodeURIComponent(id)}`;
-  const email = await fetch('https://api.resend.com/emails', { method:'POST', headers:{ 'Authorization':`Bearer ${env.RESEND_KEY}`, 'Content-Type':'application/json', 'Idempotency-Key':`book-delivery/${id}` }, body:JSON.stringify({from:env.EMAIL_FROM, to:[order.email], subject:'Ваша книга 404DREAM', text:`Спасибо за покупку! Скачать книгу «${order.book.title}» в форматах PDF и EPUB можно здесь: ${link}\n\nСохраните это письмо.`}) });
+  const email = await fetch('https://api.resend.com/emails', { method:'POST', headers:{ 'Authorization':`Bearer ${env.RESEND_KEY}`, 'Content-Type':'application/json', 'Idempotency-Key':`book-delivery/${id}` }, body:JSON.stringify({from:env.EMAIL_FROM, to:[order.email], subject:order.book.language === 'en' ? 'Your 404DREAM ebook' : 'Ваша книга 404DREAM', text:order.book.language === 'en' ? `Thank you for your purchase! Download “${order.book.title}” in PDF and EPUB here: ${link}\n\nPlease save this email.` : `Спасибо за покупку! Скачать книгу «${order.book.title}» в форматах PDF и EPUB можно здесь: ${link}\n\nСохраните это письмо.`}) });
   if (!email.ok) return new Response('Delivery failed', { status: 503 });
   return new Response('ok');
 }
@@ -73,7 +80,9 @@ export default { async fetch(req, env) {
     if (!order) return html('<h1>Оплата ещё не подтверждена</h1><p>Если платёж обрабатывается, откройте эту страницу позже.</p>',403);
     if (u.pathname === '/read') {
       const base = `/download?session_id=${encodeURIComponent(id)}&format=`;
-      return html(`<h1>${safe(order.book.title)}</h1><p>Спасибо за покупку! Сохраните ссылку на эту страницу.</p><a href="${safe(base)}pdf">Скачать PDF</a><a href="${safe(base)}epub">Скачать EPUB</a>`);
+      return order.book.language === 'en'
+        ? html(`<h1>${safe(order.book.title)}</h1><p>Thank you for your purchase! Save the link to this page.</p><a href="${safe(base)}pdf">Download PDF</a><a href="${safe(base)}epub">Download EPUB</a>`, 200, 'en')
+        : html(`<h1>${safe(order.book.title)}</h1><p>Спасибо за покупку! Сохраните ссылку на эту страницу.</p><a href="${safe(base)}pdf">Скачать PDF</a><a href="${safe(base)}epub">Скачать EPUB</a>`);
     }
     const format = u.searchParams.get('format');
     if (!Object.hasOwn(order.book.files, format)) return new Response('Not found',{status:404});
@@ -82,3 +91,4 @@ export default { async fetch(req, env) {
     return new Response(object.body, { headers: { ...HEADERS, 'Content-Type': format === 'pdf' ? 'application/pdf' : 'application/epub+zip', 'Content-Disposition':`attachment; filename="${order.book.filename}.${format}"` } });
   } catch { return new Response('Temporary error', {status:503,headers:HEADERS}); }
 } };
+
