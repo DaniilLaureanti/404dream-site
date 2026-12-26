@@ -154,12 +154,13 @@
     <p><span lang="ru">Когда продажи откроются, здесь можно будет купить полную книгу. А первые две главы можно прочитать уже сейчас.</span><span lang="en">You’ll be able to buy the full book here when sales open. The first two chapters are free to read now.</span></p>
     <a class="action-button" href="./relationships-read.html" data-read><span lang="ru">Читать бесплатно</span><span lang="en">Read in English</span> ↗</a>
   </dialog>
-  <script type="module" src="./assets/js/book/relationships.js"></script>
+  <script type="module" src="./assets/js/book/relationships.js?v=en20261226"></script>
 <script>
 if (document.documentElement.lang === 'en') {
  document.querySelectorAll('[data-checkout]').forEach(a => a.href = 'https://buy.stripe.com/8x28wP44M6it0vC91M4Vy03');
  document.querySelectorAll('[data-read], [data-cover-link]').forEach(a => a.href = './relationships-read-en.html');
  document.querySelectorAll('[data-sample]').forEach(a => { a.href = './books/relationships/sample-en.' + a.dataset.sample; a.download = 'Laureanti-Relationships-Sample-EN.' + a.dataset.sample; });
+ document.querySelector('[data-cover-link]').setAttribute('aria-label', 'Read the English sample');
  document.querySelector('[data-cover]').src = './books/relationships/cover-en.png';
  document.querySelector('[data-cover]').alt = 'I Made You Up. Now Who Do I Live With? by Daniil Laureanti';
 }
